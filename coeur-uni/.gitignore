@@ -37,6 +37,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Large binaries (hosted via GitHub Releases)
+/public/*.apk
+/public/*.aab
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env*

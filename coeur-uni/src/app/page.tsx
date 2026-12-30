@@ -441,6 +441,13 @@ export default function Home() {
               >
                 💕 Remplir la fiche d'inscription
               </Link>
+              <a
+                href="/coeur-uni-mobile.apk"
+                download="coeur-uni-mobile.apk"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#c59a58] bg-[#fff8ee] px-6 py-3 text-sm font-bold text-[#8d2421] shadow-md shadow-[#8b4f3e]/15 transition hover:bg-[#faebd7] hover:scale-[1.02] sm:w-auto"
+              >
+                📱 Télécharger l'App Mobile (.APK)
+              </a>
               <Link
                 href="/finalisation-contact"
                 className="inline-flex w-full items-center justify-center rounded-full border border-[#a92d27]/40 bg-[#fff8f2] px-6 py-3 text-sm font-semibold text-[#a92d27] transition hover:bg-[#ffece0] sm:w-auto"

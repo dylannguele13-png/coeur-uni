@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Large Android binaries (hosted via GitHub Releases)
+*.apk
+*.aab
+
+# Expo & Mobile build artifacts
+coeur-uni-mobile/node_modules/
+coeur-uni-mobile/.expo/
+coeur-uni-mobile/dist/
+coeur-uni-mobile/android/.gradle/
+coeur-uni-mobile/android/build/
+coeur-uni-mobile/android/app/build/
+coeur-uni-mobile/android/app/.cxx/
+coeur-uni-mobile/android/local.properties
+coeur-uni-mobile/.cxx/
+
+# Next.js
+coeur-uni/node_modules/
+coeur-uni/.next/
+coeur-uni/out/

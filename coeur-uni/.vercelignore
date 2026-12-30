@@ -1,0 +1,6 @@
+.env
+.env.local
+/public/*.apk
+/public/*.aab
+test_db.js
+test_pg.js

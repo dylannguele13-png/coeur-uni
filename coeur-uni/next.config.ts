@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/coeur-uni-mobile.apk",
+        destination:
+          "https://github.com/dylannguele13-png/coeur-uni/releases/download/mobile-v1.0.0/coeur-uni-mobile.apk",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
