@@ -11,17 +11,11 @@ import {
   ScrollView,
   Image,
   Alert,
-  Modal,
 } from "react-native";
 import { useAuthStore } from "../../store/authStore";
 import { Colors } from "../../theme/theme";
-import { Lock, Mail, HeartHandshake, Settings } from "lucide-react-native";
+import { Lock, Mail, HeartHandshake } from "lucide-react-native";
 import { launchGoogleOAuth } from "../../config/oauth";
-import {
-  getEffectiveApiBaseUrl,
-  setCustomApiBaseUrl,
-  resetApiBaseUrl,
-} from "../../api/client";
 
 export const LoginScreen = ({ navigation }: any) => {
   const [identifier, setIdentifier] = useState("");
@@ -32,9 +26,6 @@ export const LoginScreen = ({ navigation }: any) => {
   const login = useAuthStore((state) => state.login);
   const loginWithGoogle = useAuthStore((state) => state.loginWithGoogle);
   const [googleLoading, setGoogleLoading] = useState(false);
-
-  const [serverModalVisible, setServerModalVisible] = useState(false);
-  const [serverUrlInput, setServerUrlInput] = useState(getEffectiveApiBaseUrl());
 
   const handleGoogleLogin = async () => {
     setErrorMsg("");
@@ -62,21 +53,6 @@ export const LoginScreen = ({ navigation }: any) => {
     if (!result.success) {
       setErrorMsg(result.error || "Erreur de connexion avec Google.");
     }
-  };
-
-  const handleSaveServerUrl = async () => {
-    if (!serverUrlInput.trim()) return;
-    const saved = await setCustomApiBaseUrl(serverUrlInput);
-    setServerUrlInput(saved);
-    setServerModalVisible(false);
-    Alert.alert("Serveur mis à jour", `L'application utilise désormais :\n${saved}`);
-  };
-
-  const handleResetServerUrl = async () => {
-    const reset = await resetApiBaseUrl();
-    setServerUrlInput(reset);
-    setServerModalVisible(false);
-    Alert.alert("Serveur réinitialisé", `URL par défaut :\n${reset}`);
   };
 
   const handleLogin = async () => {
@@ -201,64 +177,8 @@ export const LoginScreen = ({ navigation }: any) => {
               <Text style={styles.footerLink}> Créer un profil</Text>
             </TouchableOpacity>
           </View>
-
-          <TouchableOpacity
-            style={styles.serverConfigBtn}
-            onPress={() => {
-              setServerUrlInput(getEffectiveApiBaseUrl());
-              setServerModalVisible(true);
-            }}
-          >
-            <Settings size={13} color={Colors.textMuted} />
-            <Text style={styles.serverConfigText}>Configurer l'adresse du serveur</Text>
-          </TouchableOpacity>
         </View>
       </ScrollView>
-
-      <Modal
-        visible={serverModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setServerModalVisible(false)}
-      >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Adresse du serveur API</Text>
-            <Text style={styles.modalSubtitle}>
-              Modifiez l'URL si votre PC change d'adresse IP locale ou si vous utilisez un domaine en ligne.
-            </Text>
-            <TextInput
-              style={styles.modalInput}
-              value={serverUrlInput}
-              onChangeText={setServerUrlInput}
-              autoCapitalize="none"
-              autoCorrect={false}
-              placeholder="https://coeur-uni-delta.vercel.app/api/v1"
-              placeholderTextColor="#bba297"
-            />
-            <View style={styles.modalActions}>
-              <TouchableOpacity
-                style={styles.modalSecondaryBtn}
-                onPress={handleResetServerUrl}
-              >
-                <Text style={styles.modalSecondaryText}>Par défaut</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.modalSecondaryBtn}
-                onPress={() => setServerModalVisible(false)}
-              >
-                <Text style={styles.modalSecondaryText}>Annuler</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.modalPrimaryBtn}
-                onPress={handleSaveServerUrl}
-              >
-                <Text style={styles.modalPrimaryText}>Enregistrer</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
     </KeyboardAvoidingView>
   );
 };
@@ -439,83 +359,6 @@ const styles = StyleSheet.create({
   footerLink: {
     fontSize: 13,
     color: Colors.primary,
-    fontWeight: "700",
-  },
-  serverConfigBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    marginTop: 14,
-    paddingVertical: 4,
-  },
-  serverConfigText: {
-    fontSize: 11,
-    color: Colors.textMuted,
-    textDecorationLine: "underline",
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.45)",
-    justifyContent: "center",
-    padding: 20,
-  },
-  modalCard: {
-    backgroundColor: "#ffffff",
-    borderRadius: 16,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: Colors.textPrimary,
-    marginBottom: 6,
-  },
-  modalSubtitle: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    lineHeight: 17,
-    marginBottom: 12,
-  },
-  modalInput: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 13,
-    color: Colors.textPrimary,
-    backgroundColor: "#fcf9f7",
-    marginBottom: 14,
-  },
-  modalActions: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    gap: 8,
-  },
-  modalSecondaryBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  modalSecondaryText: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    fontWeight: "600",
-  },
-  modalPrimaryBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 8,
-    backgroundColor: Colors.primary,
-  },
-  modalPrimaryText: {
-    fontSize: 12,
-    color: "#ffffff",
     fontWeight: "700",
   },
 });

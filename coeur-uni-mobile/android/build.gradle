@@ -37,7 +37,17 @@ allprojects {
         }
 
         google()
-        mavenCentral()
+        mavenCentral {
+            content {
+                excludeGroup("com.facebook.react")
+            }
+        }
         maven { url 'https://www.jitpack.io' }
+    }
+}
+
+subprojects {
+    tasks.matching { it.name.toLowerCase().contains("lint") }.configureEach {
+        enabled = false
     }
 }

@@ -269,6 +269,7 @@ export default function Home() {
   const [newCommentName, setNewCommentName] = useState("");
   const [newCommentText, setNewCommentText] = useState("");
   const [floatingHearts, setFloatingHearts] = useState<{ id: number; x: number }[]>([]);
+  const [showApkModal, setShowApkModal] = useState(false);
 
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
@@ -441,13 +442,13 @@ export default function Home() {
               >
                 💕 Remplir la fiche d'inscription
               </Link>
-              <a
-                href="/coeur-uni-mobile.apk"
-                download="coeur-uni-mobile.apk"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#c59a58] bg-[#fff8ee] px-6 py-3 text-sm font-bold text-[#8d2421] shadow-md shadow-[#8b4f3e]/15 transition hover:bg-[#faebd7] hover:scale-[1.02] sm:w-auto"
+              <button
+                type="button"
+                onClick={() => setShowApkModal(true)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#c59a58] bg-[#fff8ee] px-6 py-3 text-sm font-bold text-[#8d2421] shadow-md shadow-[#8b4f3e]/15 transition hover:bg-[#faebd7] hover:scale-[1.02] sm:w-auto"
               >
-                📱 Télécharger l'App Mobile (.APK)
-              </a>
+                📱 Installer l&apos;App Android (.APK)
+              </button>
               <Link
                 href="/finalisation-contact"
                 className="inline-flex w-full items-center justify-center rounded-full border border-[#a92d27]/40 bg-[#fff8f2] px-6 py-3 text-sm font-semibold text-[#a92d27] transition hover:bg-[#ffece0] sm:w-auto"
@@ -863,6 +864,68 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      {showApkModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => setShowApkModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl border border-[#d8b095] bg-[#fff8f2] p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a92d27]">
+                  Application Android
+                </p>
+                <h3 className="mt-1 text-xl font-bold text-[#3f1f0f]">
+                  Installer Cœurs Unis sur Android
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowApkModal(false)}
+                className="rounded-full border border-[#d8b095] px-2.5 py-1 text-xs font-bold text-[#5e4033] hover:bg-[#faebd7]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <ol className="mt-4 space-y-3 text-sm text-[#4f2b20]">
+              <li className="rounded-2xl border border-[#e7cbb6] bg-white p-3">
+                <span className="font-bold text-[#a92d27]">1. Téléchargez et appuyez sur « Ouvrir »</span>
+                <p className="mt-1 text-xs text-[#6f4b3e]">
+                  À la fin du téléchargement, touchez <strong>Ouvrir</strong> dans la notification de votre navigateur (ou dans vos <em>Téléchargements</em>).
+                </p>
+              </li>
+              <li className="rounded-2xl border border-[#e7cbb6] bg-white p-3">
+                <span className="font-bold text-[#a92d27]">2. Autorisez cette source → Installer</span>
+                <p className="mt-1 text-xs text-[#6f4b3e]">
+                  Si Android affiche un avertissement de sécurité, touchez <strong>Paramètres → Autoriser cette source</strong> puis <strong>Installer</strong>.
+                </p>
+              </li>
+            </ol>
+
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+              <a
+                href="/coeur-uni-mobile.apk"
+                onClick={() => setTimeout(() => setShowApkModal(false), 1200)}
+                className="inline-flex flex-1 items-center justify-center rounded-full bg-[#a92d27] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#a92d27]/25 transition hover:bg-[#8d2421]"
+              >
+                📲 Télécharger &amp; Installer l&apos;APK
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowApkModal(false)}
+                className="inline-flex items-center justify-center rounded-full border border-[#d8b095] bg-white px-4 py-3 text-xs font-semibold text-[#5e4033] hover:bg-[#fff4eb]"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

@@ -18,5 +18,7 @@ android/build/
 android/app/build/
 android/app/.cxx/
 android/local.properties
+android/keystore.properties
+android/app/coeur-uni-release.keystore
 *.apk
 *.aab
